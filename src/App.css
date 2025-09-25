@@ -1,38 +1,231 @@
-.App {
-  text-align: center;
+* {
+    font-family: "roboto", sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+    margin: 0;
+    font-family: "roboto", sans-serif;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e0e7ff 20%, #c7d2fe 40%, #a5b4fc 60%, #818cf8 80%, #6366f1 100%);
+    background-attachment: fixed;
+    position: relative;
+    overflow-x: hidden;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Individual rotating music notes scattered throughout */
+.music-note {
+    position: fixed;
+    pointer-events: none;
+    z-index: -10;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* Create individual music notes using pseudo-elements */
+body::before {
+    content: '';
+    position: fixed;
+    top: 35%;
+    left: 15%;
+    width: 80px;
+    height: 80px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%233B82F6' fill-opacity='0.15' d='M163.204,57.195c-13.341,2.136-23.155,13.646-23.155,27.156v271.597c-11.344-5.563-24.242-8.444-37.874-7.781c-40.549,1.972-72.986,35.642-73.527,76.235c-0.575,43.221,34.288,78.439,77.377,78.439c42.738,0,77.384-34.647,77.384-77.384c0-0.09-0.006-0.178-0.007-0.269h0.1V187.321c0-13.51,9.814-25.021,23.155-27.156l211.666-33.887c11.325-1.813,21.584,6.935,21.584,18.403v149.333c-11.334-5.54-24.218-8.401-37.832-7.731c-39.579,1.949-71.626,34.136-73.404,73.722c-1.992,44.359,33.384,80.95,77.304,80.95c42.595,0,77.143-34.417,77.373-76.958h0.011V27.798c0-11.469-10.26-20.217-21.584-18.403L163.204,57.195z'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    animation: musicNote1Rotate 60s linear infinite;
+    pointer-events: none;
+    z-index: -10;
 }
 
-.App-link {
-  color: #61dafb;
+/* Additional music notes using multiple elements */
+body::after {
+    content: '';
+    position: fixed;
+    top: 70%;
+    right: 20%;
+    width: 100px;
+    height: 100px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%236366F1' fill-opacity='0.12' d='M163.204,57.195c-13.341,2.136-23.155,13.646-23.155,27.156v271.597c-11.344-5.563-24.242-8.444-37.874-7.781c-40.549,1.972-72.986,35.642-73.527,76.235c-0.575,43.221,34.288,78.439,77.377,78.439c42.738,0,77.384-34.647,77.384-77.384c0-0.09-0.006-0.178-0.007-0.269h0.1V187.321c0-13.51,9.814-25.021,23.155-27.156l211.666-33.887c11.325-1.813,21.584,6.935,21.584,18.403v149.333c-11.334-5.54-24.218-8.401-37.832-7.731c-39.579,1.949-71.626,34.136-73.404,73.722c-1.992,44.359,33.384,80.95,77.304,80.95c42.595,0,77.143-34.417,77.373-76.958h0.011V27.798c0-11.469-10.26-20.217-21.584-18.403L163.204,57.195z'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    animation: musicNote2Rotate 45s linear infinite reverse;
+    pointer-events: none;
+    z-index: -10;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* More music notes using additional pseudo-elements on other selectors */
+/* h1::before, h2::before, h3::before {
+    content: '';
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%238B5CF6' fill-opacity='0.08' d='M163.204,57.195c-13.341,2.136-23.155,13.646-23.155,27.156v271.597c-11.344-5.563-24.242-8.444-37.874-7.781c-40.549,1.972-72.986,35.642-73.527,76.235c-0.575,43.221,34.288,78.439,77.377,78.439c42.738,0,77.384-34.647,77.384-77.384c0-0.09-0.006-0.178-0.007-0.269h0.1V187.321c0-13.51,9.814-25.021,23.155-27.156l211.666-33.887c11.325-1.813,21.584,6.935,21.584,18.403v149.333c-11.334-5.54-24.218-8.401-37.832-7.731c-39.579,1.949-71.626,34.136-73.404,73.722c-1.992,44.359,33.384,80.95,77.304,80.95c42.595,0,77.143-34.417,77.373-76.958h0.011V27.798c0-11.469-10.26-20.217-21.584-18.403L163.204,57.195z'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    animation: musicNote3Rotate 75s linear infinite;
+    pointer-events: none;
+}
+
+h1::before { top: 50%; left: 85%; }
+h2::before { top: 70%; left: 10%; animation-duration: 55s; }
+h3::before { top: 90%; left: 75%; animation-duration: 65s; animation-direction: reverse; } */
+
+/* Additional scattered notes */
+*::after {
+    content: '';
+    position: fixed;
+    width: 50px;
+    height: 50px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%2393C5FD' fill-opacity='0.1' d='M163.204,57.195c-13.341,2.136-23.155,13.646-23.155,27.156v271.597c-11.344-5.563-24.242-8.444-37.874-7.781c-40.549,1.972-72.986,35.642-73.527,76.235c-0.575,43.221,34.288,78.439,77.377,78.439c42.738,0,77.384-34.647,77.384-77.384c0-0.09-0.006-0.178-0.007-0.269h0.1V187.321c0-13.51,9.814-25.021,23.155-27.156l211.666-33.887c11.325-1.813,21.584,6.935,21.584,18.403v149.333c-11.334-5.54-24.218-8.401-37.832-7.731c-39.579,1.949-71.626,34.136-73.404,73.722c-1.992,44.359,33.384,80.95,77.304,80.95c42.595,0,77.143-34.417,77.373-76.958h0.011V27.798c0-11.469-10.26-20.217-21.584-18.403L163.204,57.195z'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    animation: musicNote4Rotate 90s linear infinite;
+    pointer-events: none;
+}
+
+/* Add floating organic shapes with blue tones */
+.floating-shapes {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 110%;
+    height: 110%;
+    background: 
+        /* Floating blob shapes with blue theme */
+        radial-gradient(ellipse 250px 180px at 15% 25%, rgba(96, 165, 250, 0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 320px 220px at 85% 75%, rgba(79, 70, 229, 0.15) 0%, transparent 70%),
+        radial-gradient(ellipse 180px 280px at 65% 35%, rgba(139, 92, 246, 0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 280px 200px at 35% 85%, rgba(147, 197, 253, 0.14) 0%, transparent 70%),
+        /* Additional smaller floating elements */
+        radial-gradient(ellipse 120px 160px at 80% 20%, rgba(124, 58, 237, 0.1) 0%, transparent 60%),
+        radial-gradient(ellipse 200px 140px at 20% 80%, rgba(67, 56, 202, 0.08) 0%, transparent 60%);
+    background-size: 100% 100%;
+    animation: organicFloat 30s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -11;
+}
+
+/* Individual rotation animations for each music note */
+@keyframes musicNote1Rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes musicNote2Rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes musicNote3Rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes musicNote4Rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Organic shapes animation */
+@keyframes organicFloat {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    20% {
+        transform: translate(25px, -40px) rotate(3deg) scale(1.05);
+        opacity: 0.8;
+    }
+    40% {
+        transform: translate(-30px, 15px) rotate(-2deg) scale(0.95);
+        opacity: 1;
+    }
+    60% {
+        transform: translate(40px, 30px) rotate(1.5deg) scale(1.03);
+        opacity: 0.9;
+    }
+    80% {
+        transform: translate(-25px, -20px) rotate(-1deg) scale(0.97);
+        opacity: 1;
+    }
+}
+
+@keyframes waveFlow {
+    0%, 100% {
+        opacity: 0.6;
+        transform: scaleX(1);
+    }
+    50% {
+        opacity: 0.9;
+        transform: scaleX(1.05);
+    }
+}
+
+/* Improved text contrast - removed glow effects */
+/* h1, h2, h3, h4, h5, h6 {
+    color: #1e293b;
+}
+
+p, span, div {
+    color: #334155;
+} */
+
+/* Button enhancements with blue theme */
+button, .btn, [type="button"], [type="submit"] {
+    background: linear-gradient(135deg, 
+        rgba(59, 130, 246, 0.9) 0%, 
+        rgba(79, 70, 229, 0.9) 50%,
+        rgba(99, 102, 241, 0.9) 100%);
+    border: none;
+    color: white;
+    backdrop-filter: blur(10px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+        0 4px 15px rgba(59, 130, 246, 0.3),
+        0 2px 8px rgba(79, 70, 229, 0.2);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before, .btn::before, [type="button"]::before, [type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s ease;
+}
+
+button:hover, .btn:hover, [type="button"]:hover, [type="submit"]:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 
+        0 8px 25px rgba(59, 130, 246, 0.4),
+        0 4px 15px rgba(79, 70, 229, 0.3);
+}
+
+button:hover::before, .btn:hover::before, [type="button"]:hover::before, [type="submit"]:hover::before {
+    left: 100%;
 }
